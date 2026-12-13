@@ -594,7 +594,7 @@
       display: none;
       position: absolute;
       inset: 0;
-      background: rgba(12, 10, 12, 0.78);
+      background: rgba(12, 10, 12, 0.72);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       border-radius: 20px;
@@ -603,6 +603,9 @@
       justify-content: center;
       z-index: 20;
       overflow-y: auto;
+    }
+    body.light-mode .modal {
+      background: rgba(246, 241, 231, 0.74);
     }
     .modal.open { display: flex; }
 
@@ -622,6 +625,12 @@
       gap: 12px;
       max-height: 100%;
       overflow-y: auto;
+    }
+    body.light-mode .rules-sheet {
+      box-shadow:
+        0 16px 34px rgba(38, 27, 23, 0.16),
+        0 0 20px -6px var(--accent-soft),
+        var(--inner-highlight);
     }
 
     .rules-header {
@@ -703,12 +712,17 @@
       align-items: center;
       gap: 8px;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14), var(--inner-highlight);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
     .theme-chip.active {
       border-color: var(--accent);
       background-color: var(--accent-soft);
       box-shadow: 0 4px 14px -2px var(--accent-glow), inset 0 0 8px var(--accent-soft);
+    }
+    body.light-mode .theme-chip.active {
+      background-image: none;
+      background-color: var(--accent-soft);
+      box-shadow: 0 3px 10px -2px var(--accent-glow), inset 0 0 0 1px var(--accent-soft);
     }
     .dot {
       width: 15px;
@@ -734,7 +748,7 @@
       <h1>АЛІАС</h1>
       <p class="subtitle">Поясни слово за хвилину</p>
     </div>
-    <button class="btn" onclick="goToScreen(2)">Увійти в гру</button>
+    <button class="btn" onclick="goToScreen(2)">Почати гру</button>
   </div>
 
   <!-- ЕКРАН 2 -->
@@ -989,7 +1003,7 @@
         <span class="dot" style="background: #6f9eb8;"></span> Голубий
       </button>
       <button class="theme-chip" data-acc="coffee" onclick="setAccent('coffee', this)">
-        <span class="dot" style="background: #9c7a5e;"></span> Кофейно-бежовий
+        <span class="dot" style="background: #9c7a5e;"></span> Бежевий
       </button>
     </div>
 
